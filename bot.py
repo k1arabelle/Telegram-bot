@@ -1,6 +1,8 @@
 import logging
 import os
 
+TOKEN = os.getenv("BOT_TOKEN")
+
 from telegram import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
@@ -140,14 +142,13 @@ async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
 
 
 def main() -> None:
-    token = os.getenv("TELEGRAM_BOT_TOKEN")
-    if not token:
+    if not TOKEN:
         raise RuntimeError(
-            "Не найден TELEGRAM_BOT_TOKEN. "
+            "Не найден BOT_TOKEN. "
             "Перед запуском задай переменную окружения с токеном бота."
         )
 
-    app = Application.builder().token(token).build()
+    app = Application.builder().token(TOKEN).build()
 
     conv_handler = ConversationHandler(
         entry_points=[
